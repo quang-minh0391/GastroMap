@@ -1,0 +1,158 @@
+Hàm,Chức năng
+COUNT(),Đếm số lượng hàng.
+SUM(),Tính tổng các giá trị.
+AVG(),Tính giá trị trung bình.
+MAX(),Tìm giá trị lớn nhất.
+MIN(),Tìm giá trị nhỏ nhất.
+
+Lệnh,Chức năng,Cú pháp
+SELECT,Truy vấn/lấy dữ liệu.,"SELECT cột1, cột2 FROM Bảng WHERE điều kiện;"
+INSERT,Thêm hàng (dòng) mới vào bảng.,"INSERT INTO Bảng (cột1, cột2) VALUES (giá trị1, giá trị2);"
+UPDATE,Chỉnh sửa dữ liệu của các hàng hiện có.,UPDATE Bảng SET cột = giá trị_mới WHERE điều kiện;
+DELETE,Xóa hàng khỏi bảng.,DELETE FROM Bảng WHERE điều kiện;
+
+Lệnh,Chức năng
+ORDER BY,Sắp xếp kết quả theo một hoặc nhiều cột.
+LIMIT / TOP,Giới hạn số lượng hàng trả về.
+HAVING,Lọc các nhóm đã được tạo bởi GROUP BY.
+DISTINCT,Chỉ trả về các giá trị khác biệt (duy nhất).
+
+Hàm,Chức năng,Ví dụ SQL,Kết quả Giải thích
+COUNT(),Đếm số lượng hàng (records) không phải là NULL.,sql SELECT COUNT(MaHS) AS TongSoHS FROM HocSinh; ,Đếm tổng số học sinh hiện có trong bảng HocSinh (Kết quả: 12).
+AVG(),Tính giá trị trung bình của một cột số.,sql SELECT AVG(DiemThi) AS DiemTBToan FROM DiemSo WHERE MaMH = 201; ,Tính điểm trung bình của tất cả các lần thi môn Toán (MaMH=201) trong bảng DiemSo.
+SUM(),Tính tổng các giá trị của một cột số.,sql SELECT SUM(SoTinChi) AS TongTinChi FROM MonHoc; ,Tính tổng số tín chỉ của tất cả các môn học có trong bảng MonHoc (Kết quả: 3+2+3+2+2+1=13).
+MAX(),Tìm giá trị lớn nhất (cao nhất) trong một cột.,sql SELECT MAX(DiemThi) AS DiemCaoNhat FROM DiemSo; ,Tìm điểm thi cao nhất được ghi nhận trong bảng DiemSo (Kết quả: 9.50).
+MIN(),Tìm giá trị nhỏ nhất (thấp nhất) trong một cột.,sql SELECT MIN(DiemThi) AS DiemThapNhat FROM DiemSo; ,Tìm điểm thi thấp nhất được ghi nhận trong bảng DiemSo (Kết quả: 5.00).
+
+-- ######################################################
+-- I. CÁC LỆNH TRUY VẤN VÀ THAO TÁC DỮ LIỆU (DML)
+-- ######################################################
+
+-- Lấy tất cả các cột
+SELECT * FROM TenBang WHERE DieuKien;
+
+-- Lấy các cột cụ thể
+SELECT TenCot1, TenCot2 FROM TenBang WHERE DieuKien;
+
+-- Lấy các giá trị khác biệt (duy nhất)
+SELECT DISTINCT TenCot FROM TenBang;
+
+-- Thêm dữ liệu (dạng chuẩn)
+INSERT INTO TenBang (TenCot1, TenCot2) VALUES (GiaTri1, GiaTri2);
+
+-- Cập nhật dữ liệu
+UPDATE TenBang SET TenCot1 = GiaTriMoi, TenCot2 = GiaTriMoiKhac WHERE DieuKien;
+
+-- Xóa dữ liệu
+DELETE FROM TenBang WHERE DieuKien;
+
+
+-- ######################################################
+-- II. KẾT HỢP BẢNG (JOINS)
+-- ######################################################
+
+-- Inner Join (Lấy dữ liệu khớp ở cả hai bảng)
+SELECT *
+FROM BangA
+INNER JOIN BangB ON BangA.Khoa = BangB.Khoa;
+
+-- Left Join (Lấy tất cả từ BangA, và khớp từ BangB)
+SELECT *
+FROM BangA
+LEFT JOIN BangB ON BangA.Khoa = BangB.Khoa;
+
+-- Right Join (Lấy tất cả từ BangB, và khớp từ BangA)
+SELECT *
+FROM BangA
+RIGHT JOIN BangB ON BangA.Khoa = BangB.Khoa;
+
+-- Full Join (Lấy tất cả dữ liệu từ cả hai bảng - Dùng FULL OUTER JOIN trong SQL Server, PostgreSQL, Oracle)
+SELECT *
+FROM BangA
+FULL OUTER JOIN BangB ON BangA.Khoa = BangB.Khoa;
+
+
+-- ######################################################
+-- III. NHÓM, TỔNG HỢP VÀ LỌC
+-- ######################################################
+
+-- Nhóm dữ liệu và tính toán tổng hợp (COUNT, AVG, SUM, MAX, MIN)
+SELECT TenCotNhom, COUNT(*), AVG(TenCotGiaTri)
+FROM TenBang
+GROUP BY TenCotNhom;
+
+-- Lọc các nhóm sau khi đã tổng hợp
+SELECT TenCotNhom
+FROM TenBang
+GROUP BY TenCotNhom
+HAVING DieuKienLocTrenNhom; -- Ví dụ: HAVING COUNT(*) > 10
+
+
+-- ######################################################
+-- IV. SẮP XẾP VÀ GIỚI HẠN KẾT QUẢ
+-- ######################################################
+
+-- Sắp xếp kết quả (Mặc định là ASC - Tăng dần)
+SELECT *
+FROM TenBang
+ORDER BY TenCotSapXep ASC;
+
+-- Sắp xếp kết quả (Giảm dần)
+SELECT *
+FROM TenBang
+ORDER BY TenCotSapXep DESC;
+
+-- Sắp xếp đa cấp (Sắp xếp theo Cot1, nếu bằng nhau thì sắp xếp theo Cot2)
+SELECT *
+FROM TenBang
+ORDER BY Cot1 DESC, Cot2 ASC;
+
+-- Giới hạn số lượng hàng trả về (Dùng LIMIT cho MySQL, PostgreSQL, SQLite)
+SELECT *
+FROM TenBang
+ORDER BY TenCotSapXep DESC
+LIMIT 10;
+
+-- Giới hạn số lượng hàng trả về (Dùng TOP cho SQL Server)
+SELECT TOP 10 *
+FROM TenBang
+ORDER BY TenCotSapXep DESC;
+
+-- Phân trang (Lấy 10 kết quả, bỏ qua 20 kết quả đầu tiên - Dùng cho MySQL, PostgreSQL)
+SELECT *
+FROM TenBang
+ORDER BY TenCotSapXep
+LIMIT 10 OFFSET 20;
+
+-- ######################################################
+-- V. CÁC LỆNH CẤU TRÚC DỮ LIỆU (DDL)
+-- ######################################################
+
+-- Tạo bảng
+CREATE TABLE TenBang (
+    TenCot1 KieuDuLieu PRIMARY KEY,
+    TenCot2 KieuDuLieu NOT NULL,
+    FOREIGN KEY (TenCotLienKet) REFERENCES BangKhac(KhoaChinhBangKhac)
+);
+
+-- Xóa bảng
+DROP TABLE TenBang;
+
+SELECT
+    C.CustomerID,
+    T1.SoLuongDonHang AS 'Số Lượng Đơn Hàng' -- Chỉ chọn cột CustomerID và Số lượng đơn hàng
+FROM
+    Customer C
+JOIN (
+    -- Bước 1: Đếm tổng số đơn hàng của từng khách hàng
+    SELECT
+        CustomerID,
+        COUNT(OrderID) AS SoLuongDonHang
+    FROM
+        OrdersStore
+    GROUP BY
+        CustomerID
+) T1 ON C.CustomerID = T1.CustomerID
+ORDER BY
+    T1.SoLuongDonHang DESC -- Sắp xếp giảm dần (người mua nhiều nhất lên đầu)
+LIMIT 10; -- Bước 2: Giới hạn kết quả chỉ lấy 10 hàng đầu tiên

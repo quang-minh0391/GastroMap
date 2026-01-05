@@ -1,0 +1,58 @@
+---chu kỳ kinh doanh có 3 giai đoạn
++ Tiền hàng:
+- Tài sản sản xuất: dùng tiền vào mua tài sản ví dụ máy móc, thiết bị
+- Tải sản ngắn hạn: nhập hàng, nguyên liệu
++ Hàng tiền: đổi hàng hóa thành tiền 
++ Tái đầu tư: 
+Vai trò của giám đốc tài chính: tăng, tối đa hóa giá trị của cổ phiếu đem lại lợi nhuận cho cổ đông
+
+---3 quyết định quan trọng 
+- Capital Budgeting: Mua tài sản nào mang lại giá trị cho doanh nghiệp (dài hạn)(Tiền đâu ra? )
+- Tài trợ(Financing): chi bao nhiêu cho ngắn hạn và dài hạn
+- Quản lý vốn lưu động (Workinh Capital): quản lý vốn lưu động ngắn hạn, nếu bị gián đoạn giữa chừng thì doanh nghiệp ngưng hoạt động (Đầu tư cho cái gì ?)
++ Bất kỳ quyết định nào mà sai lầm đều dẫn đến phá sản doanh nghiệp
+---Nguyên tắc quản lý vốn lưu động: tài sản ngắn hạn > nợ ngắn hạn
+---
+- Doanh nghiệp tư nhân
++ chịu trách nhiệm toàn bộ với công ty
++ ít quản lý nhất
++ thời hạn: gắn bó với doanh nghiệp
+Nhược điểm:
++ chịu trách nhiệm vô hạn với công ty
++ hạn chế vốn đầu tư
++ ko trả tiền cho nv bằng cổ phiếu
+-Công ty hợp doanh (TNHH) Limited liability company (LLC)
++ gồm 2 hay nhiều sở hữu liên kết với nhau hợp pháp để quản lý doanh nghiệp
++Tất cả những ng góp vốn sở hữu chung 
++ Ưu điểm : chịu trách nhiệm với số vốn mình góp, huy động vốn dễ dàng hơn
++ nhược điểm : phát sinh mâu thuẩn, lợi nhuận lm ra phải chia sẻ, vc thành lập tốn hơn công ty tư nhân, khó chuyển giao
+- Công ty cổ phần
++ nhiều hơn 1 người, không ai chịu trách nhiệm tài chính của doanh nghiệp, có ng điều hành để chịu trách nhiệm
++ tách biệt người sở hữu và quản lý và tồn tại vô thời hạn đến khi công ty phá sản 
++ dễ thay đổi quyền sở hữu nhất 
++ khả năng tiếp cận tốt nhất với các nguồn vốn
++ Nhược điểm: tốn kém về tiền mặt, loãng kiềm quyển soát cá nhân với công ty, thuế tổng thể cao hơn 
+---Mô tả chức năng của bộ phận tài chính trong tập đoàn lớn 
+Vị trí cao nhất: giám đốc điều hành CFO
+--- Tại sao mục tiêu của doanh nghiệp là tối đa hóa giá trị cổ phiếu 
+-Nếu tối đa hóa thị phần thì có thể bán lỗ nên tối đa hóa thị phần ko phải mục tiêu cuối cùng 
+- Ko tối đa hóa lợi nhuận vì chạy theo lợi nhuận có thể ảnh hưởng đến dòng tiền (bán chịu) ko chắc chắn về đồng tiền, tiền có thể có lợi nhuận nhưng tiền chưa về 
+=> mục tiêu cuối cùng của công ty là tối đa hóa giá trị cổ phiếu 
+
+
+-----Mâu thuẫn trong tổ chức 
+-Người lm chủ kiểm soát trên cơ được thuê và tổ chức 
+- Agency relation: mối quan hệ giữa cổ đông và và người tổ chức, nếu ko khéo có thể gây thất thoát cho công ty nếu thuê người không tốt 
+- Cổ đông sở hữu công ty nhưng kiểm soát hoạt động, chi tiêu hằng ngày là tổng giám đốc được thuê
+- Chi phí cho ng đại diện phát sinh từ xung đột lợi ích giữa ng đại diện và cổ đông 
+- Quản lý dễ bị cám dỗ bởi ko phải tiền của bản thân, nhiều trường hợp dùng tiền của công ty cho cá nhân, những hoạt động này ảnh hưởng tới việc tối đa hóa cổ phiếu vì vậy phải quản lý. Kiểm toán bên ngoài kiểm soát chi phí của nhà đại diện
+- Hội đồng quản trị chọn ng tốt nhất để lm tổng giám đốc và phải có thành viên độc lập và có ủy ban đạo đức để giám xác. Công ty phải có đường dây nóng. Tách biệt tổng giám đốc(CEO) và hdqt(Chairman) 
+- Ko cung cấp kiểm toán cho họ hàng hoặc công ty mình lm cổ đông
+---Đạo đức trong kinh doanh
+-Agency cost
+- Conflict of interest (Mâu thuẫn quyền lợi)
+- Information Asymmetry (Công bố thông tin) nội gián
+- Chuyển tiền hiện tại về tương lai thì + lãi xuất
+- Chuyển tiền tương lai về hiện tại thì - chiết khấu
+- Nếu lợi nhuận, với tỉ lệ chiết khấu rate up return yêu cầu 
+- NPV = NCF + NCF/1+k + NCF/ 

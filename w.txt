@@ -1,0 +1,33 @@
+{
+   "title":"Giải pháp nhận chia sẻ BĐSD",
+   "urlVideoBanner":[
+      "https://content-uat.lpbank.com.vn/sound-box/banner_video.mp4"
+   ],
+   "features":[
+      {
+         "icon":"https://content-uat.lpbank.com.vn/sound-box/banner_description_icon.png",
+         "text":"Miễn phí ngay với đơn hàng đầu tiên"
+      },
+      {
+         "icon":"https://content-uat.lpbank.com.vn/sound-box/banner_description_icon.png",
+         "text":"Duy trì phát tiếng kể cả khi mất WiFi"
+      },
+      {
+         "icon":"https://content-uat.lpbank.com.vn/sound-box/banner_description_icon.png",
+         "text":"Nhỏ gọn, dễ lắp đặt"
+      }
+   ],
+   "deviceInfo":[
+      {
+         "modelType":"0",
+         "deviceImage":"https://content-uat.lpbank.com.vn/sound-box/banner_wifi.png",
+         "deviceName":"Loa wifi",
+         "deviceAmount":"330000"
+      },
+      {
+         "modelType":"1",
+         "deviceImage":"https://content-uat.lpbank.com.vn/sound-box/banner_wifi_4g.png",
+         "deviceName":"Loa wifi + 4G",
+         "deviceAmount":"550000"
+      }
+   ]

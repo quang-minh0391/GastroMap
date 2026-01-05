@@ -1,0 +1,26 @@
+Công thức FIN 
+Total Assets (Tổng tài sản ) = Total liabilitities ( vay nợ ) + Total stockholders' equity (Nguồn vốn cổ đông,)
+Net working capital = total current assets - Total currenty liabalities (> 0 )
+Net income = Revenues(doanh thu ) - Expenses(tổng chi phí )
+CFOA = EBIT - curreny taxes + non-cash expenses
+CFNWC = NWC(ky nay) - NFW (ky trc)
+CFLTA= Long-Term Assets (Current period) − Long-Term Assets (Previous period)
+CFI = CFOA - CFNWC - CFLTA
+Current Ratio = Current assets : Current liabilities
+Quick Ratio = (Current assets - Inventory) : Current liabilities
+COGS = Sales x (1 - Gross profit margin)
+Inventory Turnover Ratio = COGS​ : Inventory 
+Days’ Sales in Inventory = 365 : Inventory Turnover Ratio
+Account Recceivable e Turnover = Net Sales : Account Recceivable e
+Day's sales Outstanding = 365 days: Account Recceivable e Turnover
+Total debt ratio = total dept : Total assets
+Debt to quity = total dept : total equity
+Equity Multiplier = Total assets : Total Equity
+Times Interest Earned = Earnings before Interest & taxes : Interest Expense
+Cash Coverage = EBITDA : Interest Expense 
+Net profit margin = net Income: net sales
+Return on assets = net income : total asset
+Return on asset = net income : total assets 
+gross profit margin = (net sales - cost ò goods sold ) : net sales
+Operating profit margin = EBIT : net sales 
+FV = PV x e^(i.n)

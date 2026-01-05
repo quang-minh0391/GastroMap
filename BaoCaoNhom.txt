@@ -1,0 +1,37 @@
+Chị @Bùi Thị Hiền  @Nguyễn Lan Hương em gửi report hôm nay 13/6:
+Execute test YC387 - Thay đổi/ ủy thác tự động:
+
+Cước VNPT: 27 pass, 67 PE.         43/43
+Di động trả sau: 47 pass, 47 Not test.  47/47
+Hóa đơn nước: 65 pass, 29 Not test.     47/47
+Hóa đơn điện: 62 pass, 32 Not test.     47/47
+Thanh toán bảo hiểm: 56 pass, 38 Not test.  47/47
+Điện thoại cố định: 48 pass, 46 Not test.   47/47
+Cước Internet: 41 pass, 53 Not test             47/47
+Tổng test case đã pass: 305 cases.
+1 bug to-do
+
+
+-----------
+Chị @Bùi Thị Hiền @Nguyễn Lan Hương em gửi report hôm nay 4/7:
+Execute test YC387 - Thay đổi/ Hủy ủy thác thanh toán tự động:
+
+Cước VNPT: 87 pass, 7 PE.
+Di động trả sau: 94 pass.
+Hóa đơn nước: 94 pass.
+Hóa đơn điện: 94 pass.
+Thanh toán bảo hiểm: 94 pass.
+Điện thoại cố định: 94 pass.
+Cước Internet: 94 pass. 
+Tổng test case đã pass: 650 cases.
+1 Bug mới phát sinh.
+1 Bug to-do
+4 Bug test done.
+------
+Em báo cáo ạ, Cases từ 46-111
+Pass 36
+5 bug to-do
+2 bug test done
+1 Bug mới phát sinh
+
+

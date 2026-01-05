@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastromap | Hệ thống Quản lý Tích hợp HTX 🌿</title>
+    <style>
+        /* --- Định nghĩa Màu Xanh Lá Cây Chính --- */
+        :root {
+            --primary-color: #28a745;   /* Xanh lá cây đậm */
+            --primary-dark: #1e7e34;    /* Xanh lá cây tối hơn cho hover */
+            --light-bg: #e2f4e5;        /* Nền xanh lá nhạt */
+            --text-color: #333;
+            --sidebar-width: 250px;
+        }
+
+        /* --- CSS Tổng thể & Khung --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: var(--text-color);
+            display: flex; /* Dùng flexbox cho bố cục Sidebar và Nội dung */
+        }
+
+        /* --- Thanh Taskbar Bên Trái (Sidebar) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #343a40; /* Nền tối cho sidebar */
+            color: white;
+            padding: 20px 0;
+            height: 100vh; /* Chiều cao đầy đủ của viewport */
+            position: fixed; /* Cố định sidebar */
+            top: 0;
+            left: 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        .sidebar-logo {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            padding: 0 15px 20px 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #495057;
+        }
+        .sidebar-logo span {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+        .sidebar-link {
+            display: block;
+            color: #adb5bd; /* Màu chữ nhạt */
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .sidebar-link:hover {
+            background-color: #495057;
+            color: white;
+        }
+        .sidebar-link.active {
+            background-color: var(--primary-color); /* Module đang hoạt động */
+            color: white;
+            font-weight: bold;
+            border-left: 5px solid white;
+        }
+
+        /* --- Khu vực Nội dung Chính --- */
+        .content-area {
+            margin-left: var(--sidebar-width); /* Tạo khoảng trống bằng chiều rộng sidebar */
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* --- Thanh Điều Hướng Phụ (Navbar/Taskbar - Dành cho Module 4) --- */
+        .navbar-sub {
+            background-color: var(--light-bg); 
+            color: var(--text-color);
+            padding: 10px 30px;
+            display: none; /* Mặc định ẩn, chỉ hiện khi Module 4 active */
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .navbar-sub-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-right: 20px;
+            color: var(--primary-dark);
+        }
+        .nav-link-sub {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 12px;
+            margin-left: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+        .nav-link-sub:hover, .nav-link-sub.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* --- Nội dung chi tiết từng module --- */
+        .main-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+        .module-wrapper {
+            display: none; /* Mặc định ẩn tất cả module chính */
+        }
+        .module-wrapper.active {
+            display: block;
+        }
+        
+        /* Style cho màn hình con bên trong Module 4 và 5 */
+        .sub-screen {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-top: 20px; /* Thêm khoảng cách nếu không có navbar sub */
+        }
+        .module-wrapper:not(#module-4) .sub-screen { /* Ẩn khoảng cách nếu module không có sub nav */
+            margin-top: 0;
+        }
+        .sub-screen.active {
+            display: block;
+        }
+        
+        h2 { color: var(--primary-color); border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 20px; }
+        .card-panel { background-color: var(--light-bg); padding: 20px; border-radius: 6px; margin-top: 15px; border-left: 4px solid var(--primary-color); }
+        .card-panel h3 { color: var(--primary-dark); margin-top: 0; }
+        .btn-primary { padding: 10px 15px; background-color: var(--primary-dark); color: white; border: none; border-radius: 5px; margin-top: 10px; cursor: pointer; }
+        table { width:100%; border-collapse: collapse; margin-top: 15px; }
+        thead tr { background-color: #d4edda; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon" role="img" aria-label="Cây cỏ">🌿</span> <strong>Gastromap</strong>
+        </div>
+        
+        <a class="sidebar-link" id="module-link-1" onclick="showModule(1)">
+            1. 📦 Quản lý Sản phẩm & Tồn kho
+        </a>
+        <a class="sidebar-link" id="module-link-2" onclick="showModule(2)">
+            2. 🛒 Quản lý Bán hàng tại Điểm bán lẻ
+        </a>
+        <a class="sidebar-link" id="module-link-3" onclick="showModule(3)">
+            3. 💰 Quản lý Tài chính và Báo cáo
+        </a>
+        <a class="sidebar-link" id="module-link-4" onclick="showModule(4)">
+            4. 🤝 Quản lý HTX Tích hợp
+        </a>
+        <a class="sidebar-link" id="module-link-5" onclick="showModule(5)">
+            5. 🔎 QR & Truy xuất Nguồn gốc
+        </a>
+    </div>
+
+    <div class="content-area">
+        
+        <nav class="navbar-sub" id="navbar-sub-4">
+            <div class="navbar-sub-title">Module 4: Quản lý HTX Tích hợp</div>
+            <a class="nav-link-sub active" id="link-sub-thanhvien" onclick="showSubScreen('thanhvien')">
+                👥 Thành viên & Vốn góp
+            </a>
+            <a class="nav-link-sub" id="link-sub-quychung" onclick="showSubScreen('quychung')">
+                💰 Sổ cái Quỹ Chung
+            </a>
+            <a class="nav-link-sub" id="link-sub-bieuquyet" onclick="showSubScreen('bieuquyet')">
+                🗳️ Hội nghị & Biểu quyết
+            </a>
+        </nav>
+        
+        <div class="main-content">
+            
+            <div id="module-1" class="module-wrapper">
+                <h2>📦 Quản lý Sản phẩm & Tồn kho</h2>
+                <p>Nội dung chi tiết về việc theo dõi sản phẩm, nguyên liệu, và quản lý số lượng tồn kho.</p>
+            </div>
+            
+            <div id="module-2" class="module-wrapper">
+                <h2>🛒 Quản lý Bán hàng tại Điểm bán lẻ</h2>
+                <p>Nội dung về hệ thống POS, quản lý giao dịch bán lẻ và in hóa đơn.</p>
+            </div>
+            
+            <div id="module-3" class="module-wrapper">
+                <h2>💰 Quản lý Tài chính và Báo cáo</h2>
+                <p>Nội dung về kế toán, sổ sách, và các báo cáo tài chính (lời lỗ, lưu chuyển tiền tệ...).</p>
+            </div>
+            
+            <div id="module-4" class="module-wrapper">
+                <div id="thanhvien" class="sub-screen active">
+                    <h2>👥 Quản lý Thành viên, Vốn góp & Sản lượng Cung ứng</h2>
+                    <p><strong>Theo dõi tỷ lệ đóng góp chính xác</strong> để đảm bảo sự công bằng trong phân chia lợi ích (thặng dư).</p>
+                    
+                    <div class="card-panel">
+                        <h3>Danh sách Thành viên</h3>
+                        <table>
+                            <thead>
+                                <tr><th>Mã TV</th><th>Tên</th><th>Vốn Góp</th><th>Sản Lượng Cung ứng (KG)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>HTX001</td><td>Nguyễn Văn A</td><td>100,000,000</td><td>15,000</td></tr>
+                                <tr><td>HTX002</td><td>Trần Thị B</td><td>50,000,000</td><td>20,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card-panel" style="background-color: #f7e6e6; border-left: 4px solid #dc3545;">
+                        <h3>Tính năng Phân chia Thặng dư Tự động</h3>
+                        <p>Hệ thống tự động tính toán và đề xuất phân chia lợi nhuận dựa trên **tỷ lệ sử dụng dịch vụ/đóng góp**.</p>
+                    </div>
+                </div>
+
+                <div id="quychung" class="sub-screen">
+                    <h2>💰 Quản lý Quỹ Chung HTX với Sổ cái Minh bạch</h2>
+                    <p>Theo dõi mọi giao dịch thu chi theo **thời gian thực**.</p>
+                    
+                    <div class="card-panel">
+                        <h3>Tình hình Quỹ (Thời gian thực)</h3>
+                        <p>Tổng Tài sản: <strong>7.500.000.000 VNĐ</strong> | Quỹ Dự trữ: <strong>500.000.000 VNĐ</strong></p>
+                        <button class="btn-primary">Xem Sổ cái Giao dịch Chi tiết</button>
+                    </div>
+                </div>
+
+                <div id="bieuquyet" class="sub-screen">
+                    <h2>🗳️ Hội nghị & Biểu quyết Điện tử</h2>
+                    <p>Số hóa quy trình ra quyết định, **tăng tốc quá trình ra nghị quyết**.</p>
+                    
+                    <div class="card-panel">
+                        <h3>Các Phiên Biểu quyết Đang diễn ra</h3>
+                        <ul>
+                            <li>**Nghị quyết 01/2024:** Kế hoạch mở rộng sản xuất Quý IV</li>
+                        </ul>
+                        <button style="padding: 10px 15px; background-color: #ffc107; color: #333; border: none; border-radius: 5px; margin-top: 10px; cursor: pointer;">Tạo Phiên Biểu Quyết Mới</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="module-5" class="module-wrapper">
+                <h2>🔎 QR & Truy xuất Nguồn gốc</h2>
+                
+                <div class="card-panel">
+                    <h3>🏷️ Tự động sinh Mã QR Liên thông</h3>
+                    <p>Hệ thống **tự động tạo mã QR** cho từng lô sản phẩm, liên kết trực tiếp với:</p>
+                    <ul>
+                        <li>Hồ sơ hộ thành viên sản xuất (vị trí, quy trình, nhật ký).</li>
+                        <li>Chứng nhận chất lượng (OCOP/VietGAP, ISO...).</li>
+                    </ul>
+                    <button class="btn-primary">Tạo Lô hàng & Sinh Mã QR</button>
+                </div>
+                
+                <div class="card-panel" style="background-color: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h3>↩️ Truy xuất Ngược (Backtrace) Lô hàng nhanh chóng</h3>
+                    <p>Cho phép tìm kiếm lô hàng từ điểm bán cuối cùng để truy vết ngược lại đến hộ sản xuất, ngày thu hoạch, và quá trình chế biến, giúp **quản lý sự cố nhanh chóng**.</p>
+                    
+                    <div style="margin-top: 15px; display: flex; align-items: center; gap: 10px;">
+                        <input type="text" placeholder="Nhập Mã Lô hàng hoặc Mã QR" 
+                               style="padding: 10px; flex-grow: 1; border: 1px solid #ccc; border-radius: 5px;">
+                        
+                        <button type="button" 
+                                style="padding: 10px 12px; background-color: #343a40; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em;"
+                                title="Quét Mã QR bằng camera">
+                            📸
+                        </button>
+                        
+                        <button type="submit" 
+                                class="btn-primary" 
+                                style="background-color: #ffc107; color: #333; margin-top: 0;">
+                            Truy Xuất
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+
+    <script>
+        // Hàm chuyển đổi giữa 5 Module chính (Sidebar)
+        function showModule(moduleId) {
+            // Ẩn tất cả các module chính
+            document.querySelectorAll('.module-wrapper').forEach(wrapper => {
+                wrapper.classList.remove('active');
+            });
+            
+            // Xóa trạng thái active khỏi tất cả các liên kết sidebar
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Hiển thị module được chọn
+            const moduleElement = document.getElementById('module-' + moduleId);
+            if (moduleElement) {
+                moduleElement.classList.add('active');
+            }
+            
+            // Đặt trạng thái active cho liên kết sidebar tương ứng
+            const linkElement = document.getElementById('module-link-' + moduleId);
+            if (linkElement) {
+                linkElement.classList.add('active');
+            }
+            
+            // Ẩn/Hiển thị thanh navbar phụ của Module 4
+            const navbarSub = document.getElementById('navbar-sub-4');
+            if (moduleId == 4) {
+                navbarSub.style.display = 'flex';
+                // Đảm bảo màn hình con đầu tiên (thanhvien) được hiển thị khi vào Module 4
+                showSubScreen('thanhvien'); 
+            } else {
+                navbarSub.style.display = 'none';
+                // Đảm bảo không có màn hình con nào của module 4 bị active khi chuyển đi
+                document.querySelectorAll('#module-4 .sub-screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+            }
+        }
+        
+        // Hàm chuyển đổi giữa 3 màn hình con bên trong Module 4 (Giữ nguyên)
+        function showSubScreen(subScreenId) {
+            // Chỉ ảnh hưởng đến các sub-screen trong Module 4
+            document.querySelectorAll('#module-4 .sub-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-link-sub').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(subScreenId).classList.add('active');
+            document.getElementById('link-sub-' + subScreenId).classList.add('active');
+        }
+
+        // Mặc định hiển thị Module 4 khi tải trang
+        document.addEventListener('DOMContentLoaded', () => {
+             showModule(4); 
+        });
+    </script>
+
+</body>
+</html>

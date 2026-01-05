@@ -1,0 +1,23 @@
+
+10.163.72.80
+230721
+Atm@123456
+sb-138
+152
+201541741
+201541744
+10.163.72.80
+https://www.figma.com/design/gtXGPboUYgC3bgsmfWFOvF/LPBank-Mobile-UI---client-view?node-id=33604-14565&p=f&t=8ykv3RZ2dELIP5TR-0
+MKIP: 230721
+0856986966
+https://jira.atomi.com.vn/browse/LVPL11-622
+https://jira.atomi.com.vn/browse/LVPL11-623
+https://jira.atomi.com.vn/browse/LVPL11-624
+https://jira.atomi.com.vn/browse/LVPL11-626
+https://jira.atomi.com.vn/browse/LVPL11-627
+https://jira.atomi.com.vn/browse/LVPL11-628
+https://jira.atomi.com.vn/browse/LVPL11-629
+https://jira.atomi.com.vn/browse/LVPL11-631
+
+Privacy right, protection, and free speech
+Presence, Location-based system

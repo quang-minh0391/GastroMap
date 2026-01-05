@@ -1,0 +1,16 @@
+- Thuyết trình slide 
+- Feedback: Chị hỏi về sự khác biệt của hợp tác xã khác gì với những dịch vụ khác như công ty tnhh, ctcp,... Hiểu về hợp tác xã với luật hợp tác xã chưa? Tìm ra tính khả thi của dự án 
+- Tìm hiểu đối tượng khách hàng, quy mô 
+- Mô hình htx, chia theo cấp bậc, tập thể, ai là ng ra quyết định chính, ng điều phối, quản lý như nào để minh bạch 
+- Đãi hội thành viên, quản trị (cơ quan điều hành do cái 1 bầu ra ), ban kiểm soát và mọi cá nhân đều có việc biểu quyết 
+- Ko phần mềm nào quản lý đc chi phí vì mỗi nơi có cách hoạt động khác nhau. 
+- 3 hội gia đình gom vốn => thành hợp tác xã . Nếu thêm thành viên thì giới hạn như nào, phân chia định giá phân chia vốn lợi nhuận  như nào. Sau 1 thời gian thì định giá sẽ lên 
+- HTX quản lý đa kênh (quản lý bán hàng của nhiều kênh) ko nên theo nó. Tập chung vào phần mềm dành cho htx. Phát triển những tính năng mới mà khách hàng thật sự cần. Cần hiểu hợp tác xã khác gì với những mô hình khác 
+- Tích hợp AI vào hay ko, blockchain có tính đổi mới và đột phá. AI khác biệt như nào. 
+- Vấn đề lưu trữ mã QR để truy xuất nguồn gốc sản phẩm.
+- Truy xuất nguồn gốc: minh bạch rõ ràng về quy trình, lưu trữ hệ thống thông tin, bên thứ 3 kiểm soát đầu vào đầu ra, QR phải được đóng trên sản phẩm, cần hệ thống khủng để lưu trữ. Phối hợp nhiều bên. Truy xuất nguồn gốc chỉ có thể làm trên hàng tươi.
+- OCOP ko đủ chứng nhận để đi ra các nước.   
+Tóm lại:  Quy mô, khác biệt của hợp tác xã. Nỗi đau, hiểu khách hàng cần gì. Phân tích thị trường những cái gì các phần mềm ko làm đc. Làm gọn lại, 2-3 tính năng chính 
+PA1: Đấu nối IPI, code theo dữ liệu thư viện và tài liệu, code thêm 2,3 tính năng riêng. 
+PA2: Thu hẹp ngách, tính năng gì nổi trội và làm đúng tính năng đó: chăm sóc khách hàng, truy xuất nguồn gốc, không gian lưu trữ, thu thập ý kiến cổ đông. 
+iZk-05gH1

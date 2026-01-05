@@ -1,0 +1,52 @@
+
+
+
+mô tả dự án trong 1-2 câu thôi
+Dương Thị Hồng Hường (FE FPTU HN)  Hệ thống quản lý bán hàng chuyên biệt cho hợp tác xã GastroMap
+22:07
+1. Quản lý sản phẩm & tồn kho 
+2. Quản lý bán hàng tại điểm bán lẻ 
+3. Quản lý tài chình và báo cáo 
+4. Quản lý HTX tích hợp 
+5. QR & Truy xuất nguồn gốc
+Dương Thị Hồng Hường (FE FPTU HN)
+22:10
+mã SKU
+Dương Thị Hồng Hường (FE FPTU HN)
+22:17
+https://www.sapo.vn/
+Dương Thị Hồng Hường (FE FPTU HN)
+22:21
+Doanh thu: theo tháng, theo chi nhánh, theo kênh, theo sản phẩm
+
+Mã SKU: tồn kho , quy cách tồn kho , high light warning 
+nghiên cứu sapo
+ngày bán só lượng đơn hàng , doanh thu thuần, phí vận chuyển , tổng hóa đơn, giảm giá phí vận chuyển, tổng giá vốn, hoàn trả , % lợi nhuận
+theo tháng, chi nhánh, sản phẩm 
+bán sỉ và bán lẻ tách ra hay lm riêng thành 2 cái 
+bóc tách https://www.sapo.vn/bang-gia.html hệ thống quản lý bán hàng chuyên biệt cho hợp tác xã
+2. Các Module Quản lý Cơ bản (Giải pháp POS Tiêu chuẩn)
+Các module này đảm bảo HTX vận hành kinh doanh bán lẻ và kế toán hàng ngày:
+
+Quản lý Sản phẩm & Kho: Theo dõi tồn kho, hạn sử dụng, đơn vị tính kép (kg/túi), và quy trình xuất – nhập kho cơ bản.
+
+Quản lý Bán hàng: Tạo hóa đơn, quản lý khuyến mãi, quản lý công nợ khách hàng và nhà cung cấp.
+
+Quản lý Tài chính & Báo cáo: Ghi nhận doanh thu, chi phí, lợi nhuận gộp và báo cáo hoạt động kinh doanh hàng ngày/tháng/năm.
+
+3. Module Đặc biệt và Các Vấn đề Độc nhất Được Giải quyết
+Đây là những module tạo ra lợi thế cạnh tranh độc quyền của hệ thống, giải quyết nỗi đau tổ chức chỉ HTX mới có:
+
+A. Module Quản lý HTX Tích hợp
+Tính năng Đặc biệt Vấn đề Độc nhất Được Giải quyết
+Quản lý Thành viên, Vốn góp, Sản lượng Cung ứng	Nỗi đau về Lòng tin & Công bằng: Tự động theo dõi chính xác tỷ lệ đóng góp của từng thành viên (vốn và sản lượng). Đây là cơ sở dữ liệu không thể thiếu để phân chia lợi nhuận (thặng dư) một cách công bằng, theo đúng nguyên tắc của kinh tế tập thể (phân chia theo mức độ sử dụng dịch vụ).
+Quản lý Quỹ Chung HTX	Nỗi đau về Minh bạch Tài chính Tập thể: Cung cấp sổ cái minh bạch theo thời gian thực về các quỹ phúc lợi, đầu tư. Ngăn chặn nghi ngờ và tranh chấp nội bộ về việc sử dụng nguồn vốn chung.
+Hội nghị & Biểu quyết Điện tử	Nỗi đau về Quản trị Dân chủ & Hành chính: Số hóa quy trình ra nghị quyết quan trọng. Hỗ trợ bỏ phiếu theo nhiều hình thức (1 người 1 phiếu/theo vốn góp), giúp tăng tốc quá trình ra quyết định, tiết kiệm chi phí tổ chức hội nghị và đảm bảo tính hợp pháp cho các nghị quyết nội bộ.
+
+B. Module Truy xuất Nguồn gốc Sâu (QR Code & Traceability)
+Tính năng Đặc biệt	Vấn đề Độc nhất Được Giải quyết
+Tự động sinh Mã QR Liên thông	Nỗi đau về Thiếu Niềm tin Thị trường: Mã QR liên kết trực tiếp với hồ sơ hộ thành viên sản xuất và chứng nhận chất lượng (OCOP/VietGAP). Biến sản phẩm HTX thành sản phẩm có câu chuyện và bằng chứng, giúp HTX định vị vào phân khúc giá trị cao.
+Truy xuất Ngược (Backtrace) Lô hàng	Nỗi đau về Trách nhiệm & Quản lý Rủi ro: Cho phép HTX nhanh chóng truy ngược lô hàng lỗi đến thành viên cung ứng duy nhất chịu trách nhiệm chỉ bằng một cú quét. Cải thiện khả năng kiểm soát chất lượng và xử lý khiếu nại.
+
+Xuất sang Trang tính
+

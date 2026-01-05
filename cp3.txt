@@ -1,0 +1,17 @@
+research thêm có dẫn chứng từ thị trường 
+p1 số liệu nhiều
+p2 lợi thế cạnh tranh khác biệt j so với thị trg 
+p3 bán cho B2C hay B2C
+p4 Mối qh khách hàng ntn
+p5 xác định từ kênh bán chia tỉ trọng, bao nhiêu % cho B2B hay B2C, kiếm tiền qua đâu, có thêm dịch vụ j để thu phí không, gói function kiếm tiền , chia tỉ trọng nguồn thu đó kiếm bao nhiêu %
+p6 Liệt kê nguồn tài nguyên, nhân sự đội ngũ trẻ, có thế mạnh nào ko, mentor chuyên gia nào ko, nhà trường cơ quan địa phương nào ko
+p7 hoạt động chính triển khai, kế hoạch marketing theo từng giai đoạn
+p8 đối tác sẽ hợp tác, công nghệ, tài chính, marketing, kinh doanh
+p9 chia ra chi phí cố định và biến định, chi phí đầu tư ban đầu, bỏ cash flow
+Excel :https://docs.google.com/spreadsheets/d/1tOkfr1klGXnFdgWJSqJ8EapEHHfXCEcx6e3Qx8jGHLw/edit?usp=sharing
+
+gói basic, standard, premium: chỉ tỉ trọng 
+ước lượng standard trong 1 tháng bán đc bao nhiêu %, chiếm tỉ trọng bao nhiêu %
+hàng ngang: chia trung bình lm số chuẩn, xong lấy số chuẩn phân bổ ra các tháng, chênh lệch theo mùa cao điểm thấp điểm, cao điểm là những tháng nào (cận tết và hè , sau tết nhiều  , nhu câu nhiều )
+tăng năng xuất thì cần phần mềm để quản lý, thì nhu cầu dùng phần mềm tăng. Trình bày những số ở bảng cuối. Total dự kiến của revenue stream. Các nguồn chiếm tỉ trọng bao nhiêu % . Tháng mấy đến tháng mấy để testing thị trường xong phân bổ chỉ số sao cho phù hợp 
+Chú ý trình bay mindset khi finance

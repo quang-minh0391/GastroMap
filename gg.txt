@@ -1,0 +1,69 @@
+git add .
+git commit -m ""
+git push 
+Zeronista
+SakuraFeatherknight123!
+-----
+hongdang1212x@gmail.com
+Hongdang123@
+-----
+StolenUwU
+tungnguyen010804
+-----
+ngthbinh27
+Shiroisno1
+-----
+luubachtung@gmail.com
+kobiet123
+---
+https://drive.google.com/file/d/1ke18BojcSlRio45HdME1xAZsi_1HEe5a/view?usp=sharing
+Mika@02062000
+
+------
+
+https://jirapartner.lpbank.com.vn/projects/TT152024/summary
+http://10.40.61.181:8080/browse/LVPL11-448
+
+------
+https://bit.ly/animevietsubtv
+
+------ NAHuong0408
+1, ERP nội bộ:
+c
+Confluence: https://confluence.atomi.com.vn/
+https://erp.atomi.com.vn/web
+User: minhpq@atomi.com.vn
+Password: Atm@250040
+
+2, Email nội bộ:
+Link đăng nhập: https://mail.atomi.com.vn/
+User: minhpq@atomi.com.vn
+Password: Atm@123456
+
+3, Jira:
+Link đăng nhập: http://10.38.61.144:8080
+User: minhpq
+Password: Atm@123456
+
+https://nc.atomi.com.vn/
+
+4, Confluence: 
+Link đăng nhập:  http://10.38.61.144:8090
+User: minhpq
+Password: Atm@123456
+-----
+link testcase: https://nc.atomi.com.vn/apps/files/files/2292?dir=/TRANGDT/YC_381&openfile=true
+link đẩy evd: https://nc.atomi.com.vn/apps/files/files/8917?dir=/TRANGDT/YC_381/YC381_EVD
+user: thaoptn.atomi
+pass: Saigon@567890
+
+Jira: https://jira.atomi.com.vn/
+Confluence: https://confluence.atomi.com.vn/
+
+
+Update MASTER_USER SET CONFIRM_CHANGE_DEVICE = '0' WHERE USER_NAME = ''
+PD1800A1
+chưa fix: 126
+
+https://docs.google.com/spreadsheets/d/1OzdZ1N1-lzmB_EGvRGWlqcO02_TpEnvOJD2PgBNELNY/edit?gid=134269820#gid=134269820
+https://docs.google.com/document/d/1FzuM1Rl3jz6O6J6Ivp056gAu0G9OoichI5DugCqy-VQ/edit?tab=t.0

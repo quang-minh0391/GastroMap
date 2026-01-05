@@ -1,0 +1,27 @@
+----------Người 1:
+-Module Quản lý Sản phẩm & Kho: 
++ THEO DÕI TỒN KHO THEO LÔ
++ NHẬP – XUẤT KHO
+-Module Truy xuất Nguồn gốc Sâu (QR Code & Traceability)
++Tự động sinh Mã QR Liên thông	
++Truy xuất Ngược (Backtrace) Lô hàng	
++LỊCH SỬ QUÉT QR
+----------Người 2:
+-Module Quản lý Bán hàng: 
+QUẢN LÍ KHÁCH HÀNG 
+Quản lí chương trình khuyến mãi
+Quản lý Chương trình Tích điểm & Khách hàng thân thiết
+QUẢN LÍ CÔNG NỢ
+Phiếu thu mua sản phẩm của htx
+Phiếu cung ứng vật tư
+----------Người 3:
+-Module Quản lý HTX Tích hợp
+-Quản lý Thành viên, Vốn góp, Sản lượng Cung ứng	
+-Quản lý Quỹ Chung HTX	
+Hội nghị & Biểu quyết Điện tử	
+Quản lý Kho & Vật tư đầu vào
+Quản lý Tài sản & Máy móc HTX
+
+----------Người 4:
+-Thiết kế giao diện
+-Module Quản lý Tài chính & Báo cáo: Ghi nhận doanh thu, chi phí, lợi nhuận gộp và báo cáo hoạt động kinh doanh hàng ngày/tháng/năm.

@@ -1,0 +1,91 @@
+  Thỏa mãn điều kiện gồm: 
+- Evoucher gắn với SĐT đăng nhập App LPbank 
+- Evoucher còn hiệu lực
+- Trạng thái mã voucher : Chưa sử dụng
+- Giá trị của evoucher <= giá trị mệnh giá nạp tiền
+Bonus
+- Evoucher gắn với dịch vụ KH đang thanh toán 
+- Chương trình khuyến mãi còn ngân sách
+
+-Các lần xác nhận evoucher đủ điều kiện 
++Xác nhận chọn mã ưu đãi
++Tiếp tục thanh toán khi đã chọn mã ưu đãi
++Xác nhận thông tin
+
+--------------------Màn dịch vụ điện thoại
+-B1: Chọn mã ưu đãi 3TH
++ Có mã eVoucher gán với KH và có mã đáp ứng điều kiện giao dịch : Hiện mã ưu đãi có thì sáng màu
++Có mã eVoucher gán với KH, nhưng không có bất kỳ mã nào đáp ứng điều kiện giá trị giao dịch : Hiện mã ưu đãi, tất cả đều màu xám
++Không có mã eVoucher nào gán với KH : Hiện thông báo không có mã ưu đãi
+-B1 (2) Có 2 TH
++TH1: Lấy mã và xác nhận luôn
++TH2: Nhập mã ưu đãi : Có thì hiện mã ưu đãi đã nhập, không thì hiện thông báo mã ưu đãi không tồn tại
+-B2 CTKM còn ngân sách và còn hiệu lực thời gian?
++ Có thì chuyển về màn dịch vụ với mã ưu đãi đã chọn
++ Không thì hiện popup mã không còn hiệu lực
+-B3 2TH
++ Tiếp tục với mã ưu đãi đã chọn
++ Chọn lại mã ưu đãi (Do không đủ điều kiện Giá trị của evoucher >= giá trị mệnh giá nạp tiền) trong trường hợp chọn lại voucher mà bỏ qua thì sẽ tiếp tục thanh toán với giá ban đầu, còn nếu chọn lại mã mới thì sẽ lấy giảm giá theo mã mới
+B4 CTKM còn ngân sách và còn hiệu lực thời gian?
++ Tiếp tục với mã giảm giá nếu còn hiệu lực
++ Có thể tiếp tục thanh toán nhưng ko có mã giảm giá nếu ko còn hiệu lực
+B5 Màn Kết 3TH
++ Màn thanh toán thành công có áp mã giảm giá
++ Màn áp mã ko thành công 
++ Màn không áp mã 
+-Hạch toán
+TKTT: Ghi nợ tktk ,ghi nợ tktt ,hạch toán thành công thì ghi có tài khoản chuyên thu đối tác và gạch nợ hóa đơn
+Thẻ: Hạ hạn mức, gạch nợ xong hạch toán, hạch toán thành công thì ghi nợ tài khoản GL chi nhanh thẻ, ghi có tài khoản chuyên thu đối tác 
+-----------------------
+TKTT  -> Bank -> TKTGKM -> TKCT doi tac
+----
+-Hạch toán ( ghi nợ ở TKTT khách hàng, ghi có TKTGKM)-> Kiểm tra mã -> ESB gửi kết quả về BE :HT thất bại (Unhold), Time out(Đối soát), Thành công (Gạch nợ) -> Gạch nợ ( Ghi nợ TKTGKM, Ghi có TKCT Đối tác) -> Kết quả thất bại (Unhold), Time out(Đối soát), Thành công (Nạp tiền)
+Đối soát(Thành công [hoàn tiền], thất bại[Kết thúc luồng ]) 
+-> Hoàn tiền (1) Ghi nợ TKCT đối tác, Ghi có TKTGKM (2) Ghi nợ TKTGKM, Ghi có TKTT khách hàng
+-Thẻ: Hạ hạn mức -> hạ thất bại (Unhold), Time out(Đối soát), Thành công (Gửi yêu cầu nạp tiền ) -> Nạp tiền và trả kết quả thất bại (Unhold), Time out(Đối soát), Thành công (Gạch nợ )
+Đối soát(Thành công [Nâng hạn mức], thất bại[Kết thúc luồng ])
+-API cần chú ý
+getListVoucher
+getVoucherDiscount
+--------------------------------------------------------------------------------------------
+1. Bảng CUSTOMER_BONUS_TRACE
+Mục đích: Lưu trữ thông tin về các mã evoucher của khách hàng.
+Các trường quan trọng:
+CUSTOMER_PHONE_NUMBER: Số điện thoại của khách hàng.
+EVOUCHER: Mã evoucher.
+STATUS: Trạng thái mã evoucher (O: Chưa sử dụng, H: Holding, C: Close).
+BONUS_POLICY_ID: ID của chính sách khuyến mãi liên quan.
+2. Bảng BONUS_POLICY
+Mục đích: Chứa thông tin về các chính sách khuyến mãi.
+Các trường quan trọng:
+BONUS_POLICY_ID: ID của chính sách khuyến mãi.
+PRODUCT_CODE: Mã sản phẩm (ví dụ: 'D_RECHARGE' cho nạp tiền điện thoại).
+TO_DATE: Ngày hết hạn của chính sách khuyến mãi.
+TRANS_MIN_AMOUNT: Mệnh giá tối thiểu cần nạp để áp dụng mã evoucher.
+PERCENT_AMOUNT: Phần trăm giảm giá nếu có.
+3. Bảng BONUS
+Mục đích: Lưu trữ thông tin về ngân sách của các chương trình khuyến mãi.
+Các trường quan trọng:
+BONUS_ID: ID của chương trình khuyến mãi.
+AVAILABLE_AMOUNT: Số tiền còn lại trong ngân sách.
+USED_AMOUNT: Số tiền đã sử dụng từ ngân sách.
+
+
+
+Note:
+Số tiền giảm: discountAmount trong API getvoucherDiscount
+Số tiền còn lại: totalAmount trong API getvoucherDiscount
+Tài khoản thanh toán: AccountList trong API Search Core Account
+Mã ưu đãi: Trường EVOUCHER trong bảng CUSTOMER_BONUS_TRACE 
+
+Thông tin hóa đơn thành công
+Số tiền : Trường Amount trong API FUNDS TRANSFER
+Thời gian: Select Transaction.Trans_time from Transaction JOIN Customer_bonus_trace ON Transaction.Trans.ID = Customer_bonus_trace.Trans_ID
+Mã giao dịch: Trường Trans_ID trong bảng Customer_Bonus_Trace
+Nhà mạng: FE xử lý dựa theo đầu số SĐT của KH và điều hướng hiển thị nhà mạng
+Số điện thoại: Số điện thoại của KH/ SĐT Số điện thoại được nạp đến nhập
+Mã ưu đãi: Trường EVOUCHER trong bảng CUSTOMER_BONUS_TRACE 
+- CategoryCode là giá trị sau:
++ ‘D_RECHARGE’ (Nếu là dịch vụ Nạp tiền điện thoại)
++ ‘D_PAYBILL_ELECTRIC’ (Nếu là thanh toán hóa đơn điện)
++ ‘D_PAYBILL_WATER’ (Nếu là thanh toán hóa đơn nước)
